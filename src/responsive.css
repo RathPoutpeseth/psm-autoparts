@@ -1,0 +1,205 @@
+/* Mobile breakpoint overrides. These use !important because most of the
+   app's layout is inline-styled — !important is the only way a stylesheet
+   rule can win against an inline style, and that's intentional here. */
+
+@media (max-width: 720px) {
+  /* Sidebar becomes a horizontal scrollable bar instead of a fixed left column */
+  .app-sidebar {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-right: none !important;
+    border-bottom: 1px solid #33383e;
+    padding: 8px !important;
+    gap: 4px;
+  }
+  .app-sidebar .nav-item {
+    flex: 0 0 auto;
+    margin-bottom: 0 !important;
+    white-space: nowrap;
+  }
+  .app-layout {
+    flex-direction: column !important;
+  }
+
+  /* Header: let it wrap instead of overflowing */
+  .app-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px !important;
+  }
+  .app-header-right {
+    width: 100%;
+    justify-content: space-between !important;
+  }
+
+  /* Main content area gets less padding on small screens */
+  .app-content {
+    padding: 14px !important;
+  }
+
+  /* Multi-column forms collapse to a single column */
+  .form-grid-4, .form-grid-5, .form-grid-6 {
+    grid-template-columns: 1fr !important;
+  }
+  .form-grid-4 > *, .form-grid-5 > *, .form-grid-6 > * {
+    grid-column: span 1 !important;
+  }
+
+  /* Fixed-width fields (search boxes, small number inputs) go full width so
+     they don't force horizontal scrolling inside a form row */
+  .mobile-full-width {
+    width: 100% !important;
+  }
+
+  /* Tables: slightly smaller text so more columns fit before scrolling kicks in */
+  table {
+    font-size: 12px;
+  }
+
+  /* Stat cards and dashboard cards: allow them to take full width instead of
+     being squeezed to a sliver next to their neighbors */
+  .stat-row > * {
+    flex-basis: 100% !important;
+  }
+
+  /* ---- Phone usability fixes ---- */
+
+  /* iPhones zoom the whole page when you tap a field with text smaller than
+     16px, and don't zoom back. 16px stops that. */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Bigger touch targets for fingers */
+  button {
+    min-height: 40px;
+  }
+  .app-sidebar .nav-item {
+    min-height: 44px;
+    padding: 0 14px !important;
+    align-items: center;
+  }
+
+  /* Keep the menu tabs visible while scrolling down a long page */
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  /* Header: shorter, with the long email cut off instead of wrapping */
+  .app-subtitle {
+    display: none;
+  }
+  .app-user {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .app-header-right button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Search boxes and similar: take the full row */
+  .grow-mobile {
+    flex: 1 1 100% !important;
+    width: 100%;
+  }
+  .grow-mobile input {
+    width: 100% !important;
+  }
+
+  /* Invoices, receipts and statements: less white space around the paper,
+     and scroll sideways instead of overflowing the screen */
+  #invoice-paper {
+    padding: 18px 14px !important;
+    overflow-x: auto;
+  }
+
+  /* Lists marked "stack-table" turn into one card per row, with a small label
+     in front of each value, instead of a wide table you have to scroll */
+  .stack-table table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    width: 100%;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid #33383e;
+  }
+  .stack-table tr:last-child {
+    border-bottom: none;
+  }
+  .stack-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0 !important;
+    border-bottom: none !important;
+    text-align: right;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9aa0a6;
+    text-align: left;
+  }
+  .stack-table td:not([data-label]) {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .stack-table select {
+    width: auto !important;
+    min-width: 140px;
+  }
+  /* "Total Owed" footer row: label on the left, amount on the right */
+  .stack-table tfoot {
+    display: block;
+  }
+  .stack-table tfoot tr {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: none;
+  }
+  .stack-table tfoot td {
+    width: auto;
+    border-top: none !important;
+    padding: 6px 0 0 !important;
+    text-align: right !important;
+  }
+  .stack-table tfoot td:first-child {
+    flex: 1;
+  }
+  /* The customer portal's small ordering screen */
+  .portal-body {
+    padding: 12px !important;
+  }
+  .grow-mobile {
+    max-width: none !important;
+  }
+  .stack-table button {
+    min-height: 40px;
+  }
+  .row-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .row-actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+  }
+}
