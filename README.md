@@ -5,7 +5,7 @@ No coding needed — just follow the steps below in order. Expect ~20–30 minut
 
 ---
 
-## Part 1 — Create your database (Supabase)
+## Part 1 — Create your database (Supabase)  
 
 1. Go to https://supabase.com and click **Start your project**. Sign up (free).
 2. Click **New project**. Give it a name (e.g. "shop-floor"), set a database password
